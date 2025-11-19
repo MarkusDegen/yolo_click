@@ -1,0 +1,65 @@
+# YOLO Click - Automation System Configuration
+
+# YOLO Model Configuration
+yolo_model_path: "models/yolo/best.pt"
+yolo_confidence: 0.5
+yolo_iou: 0.45
+yolo_device: "cpu"  # "cpu", "cuda", or "mps"
+yolo_imgsz: 640
+
+# OCR Configuration
+ocr_engine: "paddle"  # "paddle" or "tesseract"
+ocr_language: "en"
+ocr_confidence: 0.5
+ocr_use_gpu: false
+
+# Screen Capture Configuration
+capture_mode: "local"  # "local", "rdp", "vnc", "citrix"
+capture_monitor: 1
+capture_fps: 10
+capture_resize_width: null
+capture_resize_height: null
+
+# Automation Driver Configuration
+automation_safety_enabled: true
+automation_action_delay: 0.1
+
+# Orchestrator Configuration
+orchestrator_type: "rule_based"  # "rule_based" or "llm"
+orchestrator_max_retries: 3
+
+# Error Handling Configuration
+error_max_retries: 3
+error_initial_delay: 1.0
+error_max_delay: 30.0
+error_backoff_multiplier: 2.0
+
+# Logging Configuration
+log_level: "INFO"  # "DEBUG", "INFO", "WARNING", "ERROR"
+log_dir: "./logs"
+save_screenshots: true
+
+# Control Loop Configuration
+max_iterations: 1000
+iteration_delay: 0.1
+
+# Custom Rules (for rule-based orchestrator)
+custom_rules:
+  error_dialog:
+    action: "click"
+    target: "OK_BUTTON"
+
+  login_screen:
+    sequence:
+      - action: "click"
+        target: "USERNAME_FIELD"
+      - action: "type_text"
+        parameters:
+          text: "your_username"
+      - action: "click"
+        target: "PASSWORD_FIELD"
+      - action: "type_text"
+        parameters:
+          text: "your_password"
+      - action: "click"
+        target: "LOGIN_BUTTON"

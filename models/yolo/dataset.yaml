@@ -1,0 +1,48 @@
+# YOLO Dataset Configuration
+# Customize this file for your specific application UI
+
+# Dataset paths
+path: ../datasets/legacy_app_ui  # Dataset root directory
+train: images/train  # Train images (relative to 'path')
+val: images/val      # Validation images (relative to 'path')
+test: images/test    # Test images (optional)
+
+# Class definitions
+# Customize these based on your application's UI elements
+names:
+  0: OK_BUTTON
+  1: CANCEL_BUTTON
+  2: YES_BUTTON
+  3: NO_BUTTON
+  4: CLOSE_BUTTON
+  5: MINIMIZE_BUTTON
+  6: MAXIMIZE_BUTTON
+  7: USERNAME_FIELD
+  8: PASSWORD_FIELD
+  9: TEXT_FIELD
+  10: SEARCH_FIELD
+  11: LOGIN_BUTTON
+  12: SUBMIT_BUTTON
+  13: MENU_FILE
+  14: MENU_EDIT
+  15: MENU_VIEW
+  16: MENU_HELP
+  17: ERROR_DIALOG
+  18: WARNING_DIALOG
+  19: INFO_DIALOG
+  20: CONFIRMATION_DIALOG
+  21: STATUS_BAR
+  22: PROGRESS_BAR
+  23: TABLE_CELL
+  24: TABLE_HEADER
+  25: CHECKBOX
+  26: RADIO_BUTTON
+  27: DROPDOWN
+  28: TAB
+  29: ICON
+
+# Number of classes
+nc: 30
+
+# Optional: Class weights for imbalanced datasets
+# class_weights: [1.0, 1.0, ...]
